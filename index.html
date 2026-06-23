@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMAGAM - Personnel Information System (PIS) Portal</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">S</div>
+                <div class="logo-text">
+                    <h1>SAMAGAM</h1>
+                    <p>KVS PIS PORTAL</p>
+                </div>
+            </div>
+            
+            <ul id="nav-menu">
+                <li class="nav-item active" data-view="dashboard">
+                    <button><i class="fa-solid fa-chart-line"></i> Dashboard</button>
+                </li>
+                <li class="nav-item" data-view="simulator">
+                    <button><i class="fa-solid fa-code-branch"></i> Process Simulator</button>
+                </li>
+                <li class="nav-item" data-view="eservicebook">
+                    <button><i class="fa-solid fa-address-card"></i> e-Service Book</button>
+                </li>
+                <li class="nav-item" data-view="desks">
+                    <button><i class="fa-solid fa-laptop-code"></i> Workspace Desks</button>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-quick-profile">
+                    <div class="avatar-mini" id="current-user-avatar">HR</div>
+                    <div class="user-quick-details">
+                        <h4 id="current-user-name">HR Admin Cell</h4>
+                        <p id="current-user-role">Superintendent Officer</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            
+            <!-- SECTION 1: DASHBOARD -->
+            <section id="view-dashboard" class="view-section active">
+                <div class="view-header">
+                    <div>
+                        <h2>PIS System Dashboard</h2>
+                        <p>Real-time lifecycle monitoring and system status ledger.</p>
+                    </div>
+                </div>
+
+                <!-- Stats Cards Grid -->
+                <div class="stats-grid">
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3 id="stat-active-employees">3</h3>
+                            <p>Active Staff Profiles</p>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card success">
+                        <div class="stat-icon"><i class="fa-solid fa-user-plus"></i></div>
+                        <div class="stat-info">
+                            <h3 id="stat-candidates-pending">3</h3>
+                            <p>Staged Candidates</p>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card warning">
+                        <div class="stat-icon"><i class="fa-solid fa-calendar-minus"></i></div>
+                        <div class="stat-info">
+                            <h3>1</h3>
+                            <p>Pending Leave Requests</p>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card danger">
+                        <div class="stat-icon"><i class="fa-solid fa-gavel"></i></div>
+                        <div class="stat-info">
+                            <h3>1</h3>
+                            <p>Active Disciplinary Case</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dual Column Layout -->
+                <div class="dashboard-layout">
+                    <!-- Left: Lifecycle Stages Overview -->
+                    <div class="glass-card">
+                        <h3>Employee Lifecycle Process Pipeline</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 20px;">Overview of the 5 key phases of the Personnel Information System</p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; text-align: center;">
+                            <div class="glass-card" style="padding: 12px; background: rgba(0,229,255,0.03);">
+                                <i class="fa-solid fa-user-check" style="font-size: 1.5rem; color: var(--color-primary); margin-bottom: 8px;"></i>
+                                <h5 style="font-size: 0.8rem;">Phase 1</h5>
+                                <p style="font-size: 0.65rem; color: var(--text-secondary); margin-top: 4px;">Recruitment & Onboarding</p>
+                            </div>
+                            <div class="glass-card" style="padding: 12px; background: rgba(213,0,249,0.03);">
+                                <i class="fa-solid fa-network-wired" style="font-size: 1.5rem; color: var(--color-purple); margin-bottom: 8px;"></i>
+                                <h5 style="font-size: 0.8rem;">Phase 2</h5>
+                                <p style="font-size: 0.65rem; color: var(--text-secondary); margin-top: 4px;">IAM & Access Provisioning</p>
+                            </div>
+                            <div class="glass-card" style="padding: 12px; background: rgba(41,121,255,0.03);">
+                                <i class="fa-solid fa-briefcase" style="font-size: 1.5rem; color: var(--color-info); margin-bottom: 8px;"></i>
+                                <h5 style="font-size: 0.8rem;">Phase 3</h5>
+                                <p style="font-size: 0.65rem; color: var(--text-secondary); margin-top: 4px;">Workforce Operations</p>
+                            </div>
+                            <div class="glass-card" style="padding: 12px; background: rgba(0,230,118,0.03);">
+                                <i class="fa-solid fa-arrow-trend-up" style="font-size: 1.5rem; color: var(--color-success); margin-bottom: 8px;"></i>
+                                <h5 style="font-size: 0.8rem;">Phase 4</h5>
+                                <p style="font-size: 0.65rem; color: var(--text-secondary); margin-top: 4px;">Performance & Appraisal</p>
+                            </div>
+                            <div class="glass-card" style="padding: 12px; background: rgba(255,23,68,0.03);">
+                                <i class="fa-solid fa-right-from-bracket" style="font-size: 1.5rem; color: var(--color-danger); margin-bottom: 8px;"></i>
+                                <h5 style="font-size: 0.8rem;">Phase 5</h5>
+                                <p style="font-size: 0.65rem; color: var(--text-secondary); margin-top: 4px;">Exit & Pension Processing</p>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 24px; text-align: center;">
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">Need to see the step-by-step logic? Launch the simulator to walk through each module.</p>
+                            <button class="btn" id="db-launch-simulator"><i class="fa-solid fa-play"></i> Launch Interactive Simulator</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Audit Console -->
+                    <div class="glass-card">
+                        <h3>System Logs & Audit Ledger</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 16px;">Real-time system state modifications logging</p>
+                        <div class="console-log-box" id="db-audit-log">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: PROCESS SIMULATOR -->
+            <section id="view-simulator" class="view-section">
+                <div class="view-header">
+                    <div>
+                        <h2>Interactive Workflow Simulator</h2>
+                        <p>Trace and trigger data movements across the 18 PIS operational modules.</p>
+                    </div>
+                </div>
+
+                <!-- Horizontal Phase timeline links -->
+                <div class="glass-card flow-diagram-container">
+                    <div class="phases-bar">
+                        <!-- Phase 1 -->
+                        <div class="phase-block">
+                            <h4>Phase 1: Recruitment & Onboarding</h4>
+                            <div class="modules-list">
+                                <div class="module-badge active" data-module="M-01">M-01: CBSE Intake</div>
+                                <div class="module-badge" data-module="M-02">M-02: Offer Gen</div>
+                                <div class="module-badge" data-module="M-03">M-03: Doc Verification</div>
+                                <div class="module-badge" data-module="M-04">M-04: Joining Intimation</div>
+                                <div class="module-badge" data-module="M-05">M-05: FR-1 Reporting</div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div class="phase-block">
+                            <h4>Phase 2: Core ID & SAMAGAM Access</h4>
+                            <div class="modules-list">
+                                <div class="module-badge" data-module="M-06">M-06: Profile Create</div>
+                                <div class="module-badge" data-module="M-07">M-07: Data Capture</div>
+                                <div class="module-badge" data-module="M-08">M-08: SAMAGAM IAM</div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div class="phase-block">
+                            <h4>Phase 3: Operations & Finance</h4>
+                            <div class="modules-list">
+                                <div class="module-badge" data-module="M-09">M-09: Post & Transfer</div>
+                                <div class="module-badge" data-module="M-10">M-10: Leave Mgmt</div>
+                                <div class="module-badge" data-module="M-11">M-11: Attendance</div>
+                                <div class="module-badge" data-module="M-12">M-12: Payroll</div>
+                                <div class="module-badge" data-module="M-13">M-13: Accounts booking</div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 4 -->
+                        <div class="phase-block">
+                            <h4>Phase 4: Growth & Performance</h4>
+                            <div class="modules-list">
+                                <div class="module-badge" data-module="M-14">M-14: APAR Appraisal</div>
+                                <div class="module-badge" data-module="M-15">M-15: Promotion DPC</div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 5 -->
+                        <div class="phase-block">
+                            <h4>Phase 5: Exit & Separations</h4>
+                            <div class="modules-list">
+                                <div class="module-badge" data-module="M-17">M-17: Disciplinary Case</div>
+                                <div class="module-badge" data-module="M-16">M-16: Pension Setup</div>
+                                <div class="module-badge" data-module="M-18">M-18: Terminal Benefits</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulator Work Panel -->
+                <div class="simulator-layout">
+                    <!-- Left: Control panel for the selected module -->
+                    <div class="glass-card" id="sim-control-panel">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                    <!-- Right: Sub-steps flow chart visualizer -->
+                    <div class="flow-diagram-visualizer" id="sim-flow-visualizer">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: COMPREHENSIVE E-SERVICE BOOK (PROFILE) -->
+            <section id="view-eservicebook" class="view-section">
+                <div class="view-header">
+                    <div>
+                        <h2>Comprehensive e-Service Book</h2>
+                        <p>Complete historical ledger of employee attributes, postings, finances, performance, and separations.</p>
+                    </div>
+                    
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="profile-search-input" placeholder="Search by ID or Name (e.g. Sanjay)...">
+                    </div>
+                </div>
+
+                <!-- Active Profile Info -->
+                <div class="glass-card" id="esb-profile-container">
+                    <!-- Header Cover Card -->
+                    <div class="profile-cover">
+                        <div class="avatar-large" id="esb-avatar">DS</div>
+                        <div class="profile-meta">
+                            <h3 id="esb-name">Devendra Singh</h3>
+                            <p>
+                                <span><i class="fa-solid fa-fingerprint"></i> ID: <strong id="esb-id">EMP-KVS-10021</strong></span>
+                                <span><i class="fa-solid fa-briefcase"></i> Designation: <strong id="esb-designation">PGT (Chemistry)</strong></span>
+                                <span><i class="fa-solid fa-school"></i> Station: <strong id="esb-station">KV No. 1 Delhi Cantt</strong></span>
+                            </p>
+                            <p style="margin-top: 8px;">
+                                <span class="badge badge-success" id="esb-status-badge">Active</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tab Links -->
+                    <div class="tab-nav">
+                        <button class="tab-link active" data-tab="personal">Personal & Family</button>
+                        <button class="tab-link" data-tab="posting">Posting & Transfer</button>
+                        <button class="tab-link" data-tab="leave">Leave & Attendance</button>
+                        <button class="tab-link" data-tab="finance">Financials & Payroll</button>
+                        <button class="tab-link" data-tab="apar">Performance & APAR</button>
+                        <button class="tab-link" data-tab="cases">Disciplinary Cases</button>
+                        <button class="tab-link" data-tab="exit">Exit & Pension</button>
+                    </div>
+
+                    <!-- Tab Viewports -->
+                    
+                    <!-- Tab 1: Personal & Family -->
+                    <div class="tab-content active" id="tab-personal">
+                        <div class="detail-grid">
+                            <div class="detail-item"><span class="label">Gender</span><span class="value" id="esb-gender">Male</span></div>
+                            <div class="detail-item"><span class="label">Date of Birth</span><span class="value" id="esb-dob">1966-10-15</span></div>
+                            <div class="detail-item"><span class="label">PAN Number</span><span class="value" id="esb-pan">ABCDE9999F</span></div>
+                            <div class="detail-item"><span class="label">Aadhaar Number</span><span class="value" id="esb-aadhaar">4444-5555-6666</span></div>
+                            <div class="detail-item"><span class="label">Email Address</span><span class="value" id="esb-email">devendra.singh@kvs.gov.in</span></div>
+                            <div class="detail-item"><span class="label">Phone Number</span><span class="value" id="esb-phone">+91 9900990099</span></div>
+                            <div class="detail-item" style="grid-column: span 2;"><span class="label">Current Address</span><span class="value" id="esb-address-current">Sector-5, R.K. Puram, New Delhi</span></div>
+                        </div>
+
+                        <div style="margin-top: 32px;" class="detail-grid">
+                            <!-- Family Dependents -->
+                            <div class="glass-card" style="padding: 16px;">
+                                <h4>Family Dependents Registry</h4>
+                                <table class="ledgers-table" id="esb-family-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Relation</th>
+                                            <th>Age</th>
+                                            <th>Dependent</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamic -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Nominees -->
+                            <div class="glass-card" style="padding: 16px;">
+                                <h4>Nominee & Declaration Logs</h4>
+                                <table class="ledgers-table" id="esb-nominee-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Nominee Name</th>
+                                            <th>Percentage</th>
+                                            <th>Relation</th>
+                                            <th>Scheme Bound</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamic -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Posting -->
+                    <div class="tab-content" id="tab-posting">
+                        <div class="detail-grid" style="margin-bottom: 24px;">
+                            <div class="detail-item"><span class="label">Date of Joining</span><span class="value" id="esb-doj">1994-08-01</span></div>
+                            <div class="detail-item"><span class="label">Current Cost Center Code</span><span class="value" id="esb-ddocode">DDO-DEL-101</span></div>
+                            <div class="detail-item"><span class="label">Transit Status</span><span class="value" id="esb-transit-status">N/A</span></div>
+                        </div>
+
+                        <div class="glass-card" style="padding: 16px;">
+                            <h4>Posting & Relieving History</h4>
+                            <table class="ledgers-table" id="esb-posting-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>School Name</th>
+                                        <th>DDO Code</th>
+                                        <th>From Date</th>
+                                        <th>To Date</th>
+                                        <th>Relieving Order / LPC</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Leave -->
+                    <div class="tab-content" id="tab-leave">
+                        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 24px;">
+                            <!-- Progress Rings -->
+                            <div class="glass-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;">
+                                <h4>Leave Balance Ledger</h4>
+                                <div style="display: flex; gap: 16px;">
+                                    <div class="progress-ring-container">
+                                        <svg width="100" height="100" viewBox="0 0 100 100">
+                                            <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="none"/>
+                                            <circle id="ring-cl" cx="50" cy="50" r="40" stroke="var(--color-primary)" stroke-width="8" fill="none" stroke-dasharray="251.2" stroke-dashoffset="150" stroke-linecap="round"/>
+                                        </svg>
+                                        <div class="progress-text" id="esb-cl-text">4.5<span>CL</span></div>
+                                    </div>
+                                    <div class="progress-ring-container">
+                                        <svg width="100" height="100" viewBox="0 0 100 100">
+                                            <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="none"/>
+                                            <circle id="ring-el" cx="50" cy="50" r="40" stroke="var(--color-success)" stroke-width="8" fill="none" stroke-dasharray="251.2" stroke-dashoffset="100" stroke-linecap="round"/>
+                                        </svg>
+                                        <div class="progress-text" id="esb-el-text">180<span>EL</span></div>
+                                    </div>
+                                </div>
+                                <div class="detail-item" style="width: 100%; text-align: center;">
+                                    <span class="label">Leave Without Pay (LWP)</span>
+                                    <span class="value" id="esb-lwp-days">0 Days</span>
+                                </div>
+                            </div>
+
+                            <!-- Attendance Logs -->
+                            <div class="glass-card" style="padding: 16px;">
+                                <h4>Attendance & Compliance Record</h4>
+                                <div class="detail-grid" style="margin-top: 12px; margin-bottom: 16px;">
+                                    <div class="detail-item"><span class="label">Today's Attendance</span><span class="value" id="esb-attendance-today">Present</span></div>
+                                    <div class="detail-item"><span class="label">Late Warning Counter</span><span class="value" id="esb-late-count">0 / 2 Instances</span></div>
+                                </div>
+                                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4;">
+                                    <i class="fa-solid fa-circle-info"></i> Standard rules: Arrival beyond 15-min grace window increments the warning counter. On the 3rd instance, 0.5 Casual Leave (CL) is auto-deducted. If no CL remains, it is routed to Leave Without Pay (LWP).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: Finance -->
+                    <div class="tab-content" id="tab-finance">
+                        <div class="detail-grid" style="margin-bottom: 24px;">
+                            <div class="detail-item"><span class="label">7th CPC Pay Level</span><span class="value" id="esb-cpc-level">Level_8</span></div>
+                            <div class="detail-item"><span class="label">Basic Monthly Pay</span><span class="value" id="esb-basic-pay">₹55,200</span></div>
+                            <div class="detail-item"><span class="label">Bank Account Status</span><span class="value" id="esb-bank-status"><span class="badge badge-success">Verified</span></span></div>
+                            <div class="detail-item"><span class="label">Bank Account & IFSC</span><span class="value" id="esb-bank-ac">SBI - 100200300400 (SBIN0001234)</span></div>
+                        </div>
+
+                        <div class="glass-card" style="padding: 16px;">
+                            <h4>Monthly Payslip Vault</h4>
+                            <table class="ledgers-table" id="esb-payslips-table">
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Basic Pay</th>
+                                        <th>DA & HRA Allowances</th>
+                                        <th>Tax TDS & NPS Deductions</th>
+                                        <th>Net Paid Out</th>
+                                        <th>PFMS Bank Status</th>
+                                        <th>Payslip</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 5: APAR -->
+                    <div class="tab-content" id="tab-apar">
+                        <div class="detail-grid" style="margin-bottom: 24px;">
+                            <div class="detail-item"><span class="label">CPD Training Hours Completed</span><span class="value" id="esb-cpd-hours">42 Hours</span></div>
+                            <div class="detail-item"><span class="label">Tenure Benchmark Status</span><span class="value" id="esb-tenure-benchmark">Residency Requirement Met (Eligible for DPC Promotion)</span></div>
+                        </div>
+
+                        <div class="glass-card" style="padding: 16px;">
+                            <h4>APAR Appraisal Matrix</h4>
+                            <table class="ledgers-table" id="esb-apar-table">
+                                <thead>
+                                    <tr>
+                                        <th>Reporting Year</th>
+                                        <th>Numerical Score (10.0 Max)</th>
+                                        <th>Final Grading</th>
+                                        <th>Reporting Officer ID</th>
+                                        <th>Vigilance Status</th>
+                                        <th>Record Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 6: Cases -->
+                    <div class="tab-content" id="tab-cases">
+                        <div class="glass-card" style="padding: 16px;">
+                            <h4>Live Disciplinary & Grievances Register</h4>
+                            <table class="ledgers-table" id="esb-disciplinary-table">
+                                <thead>
+                                    <tr>
+                                        <th>Case ID</th>
+                                        <th>Action Stream</th>
+                                        <th>Rule Context</th>
+                                        <th>Allegations & Charges</th>
+                                        <th>Defense Status</th>
+                                        <th>Sanctioned Orders</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 7: Exit -->
+                    <div class="tab-content" id="tab-exit">
+                        <div class="detail-grid" id="esb-pension-not-applicable">
+                            <div class="glass-card" style="grid-column: span 3; text-align: center; padding: 40px 20px;">
+                                <i class="fa-solid fa-shield" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 16px;"></i>
+                                <h3>Pension Case File Not Active</h3>
+                                <p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.9rem;">This employee is currently in Active service. Pension file is automatically instantiated when employee enters the 6-month window prior to superannuation date.</p>
+                            </div>
+                        </div>
+
+                        <div id="esb-pension-details" style="display: none; flex-direction: column; gap: 20px;">
+                            <div class="detail-grid">
+                                <div class="detail-item"><span class="label">Pension Status</span><span class="value" id="esb-pension-status">NDC_Processing</span></div>
+                                <div class="detail-item"><span class="label">Superannuation Date</span><span class="value" id="esb-superannuation-date">2026-10-31</span></div>
+                                <div class="detail-item"><span class="label">e-Service Book Archive</span><span class="value" id="esb-archive-status">Open / Active Ledger</span></div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <!-- NDC Checklist -->
+                                <div class="glass-card" style="padding: 16px;">
+                                    <h4>No Dues Certificate (NDC) Checklist</h4>
+                                    <table class="ledgers-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Clearance Node</th>
+                                                <th>Verification Department</th>
+                                                <th>Status Flag</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>School Store & Inventory</td>
+                                                <td>KV Station Store Officer</td>
+                                                <td id="esb-ndc-store"><span class="badge badge-success">Clear</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Quarter Rent & Licensing</td>
+                                                <td>Regional HQ Admin Officer</td>
+                                                <td id="esb-ndc-rent"><span class="badge badge-warning">Pending</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Vigilance & Disciplinary Clearance</td>
+                                                <td>Central KVS Vigilance Board</td>
+                                                <td id="esb-ndc-vigilance"><span class="badge badge-success">Clear</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Pension math calculation details -->
+                                <div class="glass-card" style="padding: 16px;">
+                                    <h4>Terminal Benefits Calculation Matrix</h4>
+                                    <div id="esb-pension-math-blank" style="padding: 24px; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+                                        <i class="fa-solid fa-calculator" style="font-size: 1.5rem; margin-bottom: 8px;"></i>
+                                        <p>Calculations will instantiate once NDC is 100% Clear.</p>
+                                    </div>
+                                    <div id="esb-pension-math-values" style="display: none; flex-direction: column; gap: 12px; font-size: 0.9rem;">
+                                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.03); padding-bottom: 8px;">
+                                            <span>Qualifying Service Tenure:</span>
+                                            <strong id="pension-math-tenure">32 Years</strong>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.03); padding-bottom: 8px;">
+                                            <span>Gratuity (DCRG) Calculated:</span>
+                                            <strong id="pension-math-gratuity">₹8,83,200</strong>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.03); padding-bottom: 8px;">
+                                            <span>Earned Leave Encashment (Max 300 days):</span>
+                                            <strong id="pension-math-leave">₹5,52,000</strong>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.03); padding-bottom: 8px; color: var(--color-primary); font-weight: 700;">
+                                            <span>Monthly Pension Disbursement Rate:</span>
+                                            <strong id="pension-math-pension">₹27,600 / Month</strong>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; padding-top: 4px;">
+                                            <span>Pension Payment Order (PPO) Number:</span>
+                                            <strong id="pension-math-ppo" class="badge badge-primary">Pending</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: WORKSPACE DESKS -->
+            <section id="view-desks" class="view-section">
+                <div class="view-header">
+                    <div>
+                        <h2>Workspace Desks</h2>
+                        <p>Access operations workspaces based on authority roles.</p>
+                    </div>
+                </div>
+
+                <!-- Role Selector -->
+                <div class="desk-roles-bar">
+                    <button class="desk-role-btn active" data-role="Candidate">Candidate Portal</button>
+                    <button class="desk-role-btn" data-role="Principal">School Principal / DDO Desk</button>
+                    <button class="desk-role-btn" data-role="HR-Admin">KVS HQ Admin Desk</button>
+                    <button class="desk-role-btn" data-role="Accounts">Accounts & Finance Audit Desk</button>
+                    <button class="desk-role-btn" data-role="Disciplinary">Disciplinary & Grievance Board</button>
+                </div>
+
+                <!-- Workspace Container -->
+                <div class="glass-card" id="desk-workspace-panel" style="min-height: 400px;">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Main JS Application Controller -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
